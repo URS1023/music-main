@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>数据可视化</title>
+
+    <!-- Custom fonts for this template-->
+    <link href="static/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <!-- Custom styles for this template-->
+    <link href="static/css/sb-admin-2.min.css" rel="stylesheet">
+
+    <!-- 页面时钟的js -->
+    <script>
+        //获取时间函数
+        function time1(){
+            var today = new Date();
+            var year = today.getFullYear();
+            var month = today.getMonth()+1;
+            var day = today.getDay()+11;
+            var hour = today.getHours();
+            var minute = today.getMinutes();
+            var second = today.getSeconds();
+
+            minute = checkTime(minute);
+            second = checkTime(second);
+
+            document.getElementById("time").innerHTML =
+                year+"年"+month+"月"+day+"日 "+hour+":"+minute+":"+second;
+            t = setTimeout("time1()",500);
+        }
+        //调整时间格式
+        function checkTime(i) {
+            if(i<10){
+                i="0"+i;
+            }
+            return i;
+        }
+    </script>
+
+    <!-- 引入Echarts脚本 -->
+    <script src="static/js/echarts.min.js"></script>
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+    <!-- -----------------分割线----上面是页面内容----下面是注入js----分割线--------------- -->
+
+        <!-- 侧边栏  Sidebar -->
+        <ul class="navbar-nav bg-gray-800 sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+
+            <!-- Nav Item - 首页 -->
+            <li class="nav-item">
+                <a class="nav-link" href="/">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>首页 Home</span></a>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- 基本功能 Heading 侧边栏分区标题 -->
+            <div class="sidebar-heading">
+                数据可视化
+            </div>
+
+            <!-- 后台数据 Nav Item - Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
+                    aria-expanded="true" aria-controls="collapseTwo">
+                    <i class="fas fa-fw fa-table"></i>
+                    <span>后台数据 DataBase</span>
+                </a>
+                <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">数据表 Table:</h6>
+                        <a class="collapse-item" href="/playlist">歌单 Playlist</a>
+                        <a class="collapse-item" href="/songs">歌曲 Songs</a>
+                        <a class="collapse-item" href="/comments">评论 Comments</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- 数据图表 Nav Item - Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
+                    aria-expanded="true" aria-controls="collapseUtilities">
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>数据图表 DataCharts</span>
+                </a>
+                <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">My Echarts:</h6>
+                        <a class="collapse-item" href="/language_charts">歌单语种 LanguageCharts</a>
+                        <a class="collapse-item" href="/sentiment_charts">歌单情感 SentimentCharts</a>
+                        <a class="collapse-item" href="/age_charts">评论年龄 CommenterAge</a>
+                        <a class="collapse-item" href="/days_charts">进村天数 UserCreateTime</a>
+                        <a class="collapse-item" href="/listen_age_charts">年龄听歌 UserAgePlay</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- 数据词云 Nav Item - Collapse Menu -->
+            <li class="nav-item active">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseThree"
+                    aria-expanded="true" aria-controls="collapseThree">
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>数据词云 WordCloud</span>
+                </a>
+                <div id="collapseThree" class="collapse" aria-labelledby="collapseThree"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">词云图 WordCloud:</h6>
+                        <a class="collapse-item" href="/all_lyric_word">歌词 SongsLyric</a>
+                        <a class="collapse-item" href="/hot_comments_word">热评 HotComments</a>
+                        <a class="collapse-item" href="/diy_song_word">定制 DIYSongWord</a>
+                    </div>
+                </div>
+            </li>
+            <!-- 情感分析 Sentiment analysis -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsefour"
+                    aria-expanded="true" aria-controls="collapsefour">
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>情感分析 Sentiment</span>
+                </a>
+                <div id="collapsefour" class="collapse" aria-labelledby="collapsefour"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">情感分析 simplernn:</h6>
+                        <a class="collapse-item" href="/sentiment_analysis">情感分析 simplernn</a>
+                    </div>
+                </div>
+            </li>
+            <!-- Divider 分割线 -->
+            <hr class="sidebar-divider">
+
+            <!-- Divider -->
+            <hr class="sidebar-divider d-none d-md-block">
+
+            <!-- 隐藏侧边栏按钮  Sidebar Toggler (Sidebar) -->
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+
+        </ul>
+        <!-- End of Sidebar -->
+
+        <!-- 内容容器  Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- 内容  Main Content -->
+            <div id="content">
+
+                <!-- 顶部 部分 -->
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow text-secondary">
+
+                    <!-- 侧边栏隐藏按钮 （竖屏使用）Sidebar Toggle (Topbar) -->
+                    <form class="form-inline">
+                        <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                            <i class="fa fa-bars"></i>
+                        </button>
+                    </form>
+
+                    <!-- 顶部栏里的右边栏 Topbar Navbar -->
+                    <ul class="navbar-nav ml-auto">
+
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="text-secondary" id="time"><script>time1()</script></span>
+                            </a>
+                        </li>
+
+                        <div class="topbar-divider d-none d-sm-block"></div>
+
+                    </ul>
+
+                </nav>
+                <!-- 顶部结束 -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+
+                    <!-- 页头 说明网页内容 Page Heading -->
+                    <h1 class="h3 mb-0 text-gray-800 py-2">数据词云 WordCloud</h1>
+
+
+
+                    <!-- 一个内容行容器 Content Row -->
+                    <div class="row">
+                        <!-- 一个列的内容容器 -->
+                        <div class="col-xl-8 col-lg-7">
+                            <!-- Area Chart -->
+                            <div class="card shadow mb-4" style="background-color: #7df9ff;">
+                                <div class="card-header py-3 d-flex flex-row justify-content-between">
+                                    <h6 class="m-0 font-weight-bold text-primary">热门歌单 华语歌曲 歌词词云图</h6>
+                                    <div>词频：{{ word_frequency }} <a target="_blank" rel="nofollow" href="{{ img_url }}"> 大图 →</a></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="text-center">
+                                        <img src="{{ img_url }}" width="600px">
+                                        <p>此图来自所有华语歌曲的歌词</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 分析 卡片 Card -->
+                        <div class="col-xl-4 col-lg-5">
+                            <div class="card shadow mb-4" style="background-color: #7df9ff;">
+                                <!-- Card Header - Dropdown -->
+                                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                                    <h6 class="m-0 font-weight-bold text-primary">分析</h6>
+                                    <div class="dropdown no-arrow">
+                                        <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                                        </a>
+                                        <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink">
+                                            <div class="dropdown-header">更新:</div>
+                                            <a class="dropdown-item" href="{{ url_for('refresh_all_lyric_word') }}">歌词 词云图</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Card Body -->
+                                <div class="card-body" style="text-indent: 2em;"> 
+                                    <p>从歌词词云图的分析结果来看，热门歌单中的华语歌曲，其最常出现的词汇主要包括：</p> 
+                                    <p>名词类：爱、温柔、时间、曾经、人生、梦、回忆、青春、永远、快乐、未来、明天、思念、生活、世界、爱情、习惯、天空、感情、故事、过去以及现在。</p> <p>积极情绪词汇：想、相信、留下、期待、如果、努力、遇见、微笑。</p> <p>消极情绪词汇：眼泪、不懂、为何、离开、失去、沉默、寂寞、难过、孤单。</p> 
+                                    <hr> 
+                                    <p>综上所述，大多数华语歌曲的主题都围绕着人生、青春、生活、感情以及回忆等方面。同时，值得注意的是，消极情绪的词汇相较于积极情绪的词汇更为多见，这或许表明，许多广受欢迎的华语歌曲其歌词往往源自于对生活的深刻体验和感悟，饱含着岁月的痕迹与人生的沧桑。</p> 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- /.container-fluid -->
+
+            </div>
+            <!-- End of Main Content -->
+
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="static/vendor/jquery/jquery.min.js"></script>
+    <script src="static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="static/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="static/js/sb-admin-2.min.js"></script>
+
+    <!-- Page level plugins -->
+    <script src="static/vendor/chart.js/Chart.min.js"></script>
+
+    <!-- Page level custom scripts -->
+    <script src="static/js/demo/chart-area-demo.js"></script>
+    <script src="static/js/demo/chart-pie-demo.js"></script>
+    <script src="static/js/demo/chart-bar-demo.js"></script>
+
+
+</body>
+
+</html>
